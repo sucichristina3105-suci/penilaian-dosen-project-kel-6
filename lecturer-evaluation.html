@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEMICROBE - Evaluasi Dosen</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .questionnaire { display: grid; gap: 1rem; }
+        .question-card { background: #fff; border: 2px solid #e5e7eb; border-radius: 12px; padding: 1rem; }
+        .question-title { font-weight: 600; color: #1f2937; margin-bottom: 0.5rem; }
+        .likert { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+        .likert input { margin-right: .25rem; }
+        .eval-actions { display:flex; gap: .75rem; margin-top: 1rem; }
+    </style>
+    <script defer src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const lecturerId = params.get('lecturerId');
+            const lecturers = (function(){ return [
+                { id: 'DOS001', name: 'Dr. Andi Pratama', department: 'Teknik Informatika' },
+                { id: 'DOS002', name: 'Prof. Siti Nurhaliza', department: 'Sistem Informasi' },
+                { id: 'DOS003', name: 'Bpk. Budi Santoso', department: 'Ilmu Komputer' },
+                { id: 'DOS004', name: 'Ibu. Rina Amalia', department: 'Teknik Informatika' },
+                { id: 'DOS005', name: 'Dr. Maya Kartika', department: 'Sistem Informasi' },
+                { id: 'DOS006', name: 'Prof. Rahmat Hidayat', department: 'Ilmu Komputer' },
+                { id: 'DOS007', name: 'Bpk. Joko Prabowo', department: 'Teknik Informatika' },
+                { id: 'DOS008', name: 'Ibu. Silvia Putri', department: 'Data Science' },
+                { id: 'DOS009', name: 'Dr. Dedi Kurniawan', department: 'Kecerdasan Buatan' },
+                { id: 'DOS010', name: 'Ibu. Lina Wulandari', department: 'Siber Keamanan' }
+            ]; })();
+            const lec = lecturers.find(l => l.id === lecturerId);
+            if (!lec) {
+                alert('Dosen tidak ditemukan');
+                window.location.href = 'index.html';
+                return;
+            }
+            document.getElementById('lecName').textContent = lec.name;
+            document.getElementById('lecDept').textContent = lec.department;
+
+            // Load previous answers if any
+            const userStr = localStorage.getItem('currentUser');
+            const user = userStr ? JSON.parse(userStr) : null;
+            const key = `lecturerFeedback_${lecturerId}_${user ? user.username : 'guest'}`;
+            const saved = JSON.parse(localStorage.getItem(key) || '{}');
+            Object.keys(saved).forEach(q => {
+                const el = document.querySelector(`[name="${q}"][value="${saved[q]}"]`);
+                if (el) el.checked = true;
+            });
+
+            document.getElementById('evalForm').addEventListener('submit', function(e){
+                e.preventDefault();
+                const formData = new FormData(this);
+                const answers = {};
+                for (const [k,v] of formData.entries()) { answers[k] = v; }
+                localStorage.setItem(key, JSON.stringify(answers));
+                alert('Terima kasih! Jawaban Anda telah disimpan.');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🦉</span>
+                <span class="logo-text">ACADEMICROBE</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="assessment-form.html">Assessment Form</a>
+                <a href="assessment-history.html">Assessment History</a>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">A</div>
+                <span>Hi, User</span>
+                <a href="#" class="logout-btn">
+                    <span class="icon-btn">🚪</span>
+                    <span class="logout-text">Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        <div class="container">
+            <div class="content-card">
+                <h1>Evaluasi: <span id="lecName"></span></h1>
+                <div style="color:#6b7280; margin-top:-.75rem; margin-bottom:1rem;">Departemen: <span id="lecDept"></span></div>
+                <form id="evalForm" class="questionnaire">
+                    <div class="question-card">
+                        <div class="question-title">1. Kejelasan penyampaian materi</div>
+                        <div class="likert">
+                            <label><input type="radio" name="q1" value="1" required> 1</label>
+                            <label><input type="radio" name="q1" value="2"> 2</label>
+                            <label><input type="radio" name="q1" value="3"> 3</label>
+                            <label><input type="radio" name="q1" value="4"> 4</label>
+                            <label><input type="radio" name="q1" value="5"> 5</label>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">2. Ketepatan waktu dan kedisiplinan</div>
+                        <div class="likert">
+                            <label><input type="radio" name="q2" value="1" required> 1</label>
+                            <label><input type="radio" name="q2" value="2"> 2</label>
+                            <label><input type="radio" name="q2" value="3"> 3</label>
+                            <label><input type="radio" name="q2" value="4"> 4</label>
+                            <label><input type="radio" name="q2" value="5"> 5</label>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">3. Interaksi dan keterbukaan terhadap pertanyaan</div>
+                        <div class="likert">
+                            <label><input type="radio" name="q3" value="1" required> 1</label>
+                            <label><input type="radio" name="q3" value="2"> 2</label>
+                            <label><input type="radio" name="q3" value="3"> 3</label>
+                            <label><input type="radio" name="q3" value="4"> 4</label>
+                            <label><input type="radio" name="q3" value="5"> 5</label>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">4. Relevansi materi dan contoh yang diberikan</div>
+                        <div class="likert">
+                            <label><input type="radio" name="q4" value="1" required> 1</label>
+                            <label><input type="radio" name="q4" value="2"> 2</label>
+                            <label><input type="radio" name="q4" value="3"> 3</label>
+                            <label><input type="radio" name="q4" value="4"> 4</label>
+                            <label><input type="radio" name="q4" value="5"> 5</label>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">5. Saran/komentar</div>
+                        <textarea name="q5_comment" class="form-input" placeholder="Tulis komentar Anda (opsional)"></textarea>
+                    </div>
+                    <div class="eval-actions">
+                        <button type="submit" class="btn-primary">Kirim Jawaban</button>
+                        <a href="index.html" class="btn-secondary" style="text-decoration:none; display:inline-block; text-align:center;">Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+
+

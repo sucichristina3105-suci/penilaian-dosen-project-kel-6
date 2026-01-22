@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEMICROBE - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🦉</span>
+                <span class="logo-text">ACADEMICROBE</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="assessment-form.html">Assessment Form</a>
+                <a href="assessment-history.html">Assessment History</a>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">A</div>
+                <span>Hi, Admin</span>
+                <div class="icon-btn">⚙️</div>
+                <a href="#" class="logout-btn">
+                    <span class="icon-btn">🚪</span>
+                    <span class="logout-text">Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Admin Dashboard</h1>
+            
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <svg class="progress-ring-large">
+                        <circle class="progress-ring-circle" cx="80" cy="80" r="60" stroke="#e0e0e0" stroke-width="12" fill="none"/>
+                        <circle class="progress-ring-fill" cx="80" cy="80" r="60" stroke="#1e3a8a" stroke-width="12" 
+                                fill="none" stroke-dasharray="377" stroke-dashoffset="94" stroke-linecap="round"/>
+                    </svg>
+                    <div class="metric-content">
+                        <h2>550</h2>
+                        <p class="metric-label">Total System Users</p>
+                        <p class="metric-detail">480 Student, 70 Faculty</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <svg class="progress-ring-large">
+                        <circle class="progress-ring-circle" cx="80" cy="80" r="60" stroke="#e0e0e0" stroke-width="12" fill="none"/>
+                        <circle class="progress-ring-fill" cx="80" cy="80" r="60" stroke="#1e3a8a" stroke-width="12" 
+                                fill="none" stroke-dasharray="377" stroke-dashoffset="301" stroke-linecap="round"/>
+                    </svg>
+                    <div class="metric-content">
+                        <h2>45</h2>
+                        <p class="metric-label">Total Courses Registered</p>
+                        <p class="metric-detail">15 Active</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Assessment Activity -->
+            <div class="activity-card">
+                <h3>Latest Assessment Activity</h3>
+                <div class="activity-content">
+                    <div class="activity-info">
+                        <p class="activity-label">Average Global Grade</p>
+                        <h2 class="grade-display">B+</h2>
+                        <p class="activity-detail">Across all faculties</p>
+                    </div>
+                    <div class="activity-chart">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="management-section">
+                <h3>User Management</h3>
+                <div class="management-grid">
+                    <button class="management-btn">Manage Faculty Accounts</button>
+                    <button class="management-btn">Manage Student Accounts</button>
+                    <button class="management-btn">Import Student Data</button>
+                    <button class="management-btn">View User Reports</button>
+                </div>
+            </div>
+
+            <!-- Master Data Management -->
+            <div class="management-section">
+                <h3>Master Data Management</h3>
+                <div class="management-grid">
+                    <button class="management-btn">Manage Course Years/Semesters</button>
+                    <button class="management-btn">Manage Academic Years/Semesters</button>
+                    <button class="management-btn">Assessment Types</button>
+                    <button class="management-btn">Manage Departments</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-section">
+                <button class="btn-primary btn-large">Create New Faculty Account</button>
+                <button class="btn-primary btn-large">View Detailed Statistics</button>
+            </div>
+
+            <!-- System Activity Log -->
+            <div class="log-section">
+                <h3>System Activity Log</h3>
+                <div class="log-content">
+                    <div class="log-entry">
+                        <span class="log-date">2024-05-20 10:30 AM</span>
+                        <span class="log-message">User "alkhair" logged in</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-date">2024-05-20 09:15 AM</span>
+                        <span class="log-message">Assessment data exported by "Ms Bella"</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-date">2024-05-19 16:45 PM</span>
+                        <span class="log-message">New student data imported by "Admin"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

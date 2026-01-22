@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEMICROBE - Assessment History</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🦉</span>
+                <span class="logo-text">ACADEMICROBE</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="assessment-history.html" class="active">Assessment History</a>
+                <a href="assessment-form.html">Assessment Form</a>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">A</div>
+                <span>Hi, alkhair</span>
+                <div class="icon-btn">⚙️</div>
+                <a href="#" class="logout-btn">
+                    <span class="icon-btn">🚪</span>
+                    <span class="logout-text">Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-card">
+                <h1>Assessment History</h1>
+                <div class="history-summary" id="historySummary" style="margin-bottom:1rem; display:grid; gap: .75rem;">
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <div class="summary-chip" id="summaryTotal" style="background:#eef2ff; color:#1e3a8a; padding:.5rem .75rem; border-radius:999px; font-weight:600;">Total Dosen Dinilai: 0</div>
+                        <div class="summary-chip" id="summaryAvg" style="background:#ecfeff; color:#0e7490; padding:.5rem .75rem; border-radius:999px; font-weight:600;">Rata-rata Global: 0.0</div>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="historySearch" placeholder="Cari dosen..." class="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+                
+                <!-- Data Table: Rated Lecturers -->
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Kode Dosen</th>
+                                <th>Nama Dosen</th>
+                                <th>Departemen</th>
+                                <th>Rata-rata</th>
+                                <th>Persentase</th>
+                                <th>Jumlah Penilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lecturerHistoryBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Export Button -->
+                <div class="export-section">
+                    <button class="btn-primary btn-export" id="exportHistoryBtn">Export PDF</button>
+                </div>
+            </div>
+
+            
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

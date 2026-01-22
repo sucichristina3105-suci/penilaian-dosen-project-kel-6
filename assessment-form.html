@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEMICROBE - Assessment Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🦉</span>
+                <span class="logo-text">ACADEMICROBE</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="assessment-form.html" class="active">Assessment Form</a>
+                <a href="assessment-history.html">Assessment History</a>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">A</div>
+                <span>Hi, Mr. Anton</span>
+                <div class="icon-btn">⚙️</div>
+                <a href="#" class="logout-btn">
+                    <span class="icon-btn">🚪</span>
+                    <span class="logout-text">Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-card">
+                <h1>Assessment Form</h1>
+                <div class="score-section">
+                    <h2>Skor Dosen dari Penilaian Mahasiswa</h2>
+                    <div class="table-container">
+                        <table class="assessment-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Nama Dosen</th>
+                                    <th>Departemen</th>
+                                    <th>Rata-rata Rating</th>
+                                    <th>Persentase</th>
+                                    <th>Jumlah Penilai</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lecturerScoresBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
